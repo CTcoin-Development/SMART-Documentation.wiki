@@ -1,4 +1,4 @@
-#CTcoin ccTalk API documentation
+# CTcoin ccTalk API documentation
 
 ## Test header
 
