@@ -23,10 +23,10 @@ Request status on the Smart Concept.
 
 **Received data:** Status
 
-See Error and status message table for more details.
+See [Error and status message table](https://github.com/CTcoin-Development/SMART-Documentation/wiki/Error-and-status-table) for more details.
 
 ## Header 246 - Request manufacturer identification
-Request the manufacture identification string.
+Request the manufacturer identification string.
 
 **Transmitted data:** None
 
