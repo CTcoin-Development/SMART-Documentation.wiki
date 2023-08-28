@@ -1,8 +1,8 @@
 By CTcoin A/S
 
-**Holkebjergvej 138**
+[ctcoin.com](ctcoin.com)
 
-**DK-5250 Odense SV**
+**Holkebjergvej 138, DK-5250 Odense SV**
 
 **Phone:** +45 63 12 75 50
 
