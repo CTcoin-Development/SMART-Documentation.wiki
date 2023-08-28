@@ -162,5 +162,7 @@ The status for each bag is encoded in one byte. Possible states are:
 
 ## Header 60 - Acknowledge bags status
 Clears bag full error status.
+
 **Transmitted data:** none
+
 **Received data:** ACK
