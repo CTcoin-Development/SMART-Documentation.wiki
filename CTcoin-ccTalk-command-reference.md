@@ -36,7 +36,7 @@ Request status on the Smart Concept.
 
 **Received data:** Status
 
-See [Error and status message table](https://github.com/CTcoin-Development/SMART-Documentation/wiki/Error-and-status-table) for more details.
+See [Error and status message table](https://github.com/CTcoin-Development/SMART-Documentation/wiki/ccTalk-documentation-appendices#error-and-status-table) for more details.
 
 ## Header 246 - Request manufacturer identification
 Request the manufacturer identification string.
@@ -108,7 +108,7 @@ Request the coin inhibit mask. The Smart Concept supports up to 30 coins at this
 
 **Received data:** [inhibit mask 1] [inhibit mask 2] [inhibit mask 3] [inhibit mask 4]
 
-See Header 231 - Modify inhibit status for more details
+See [Header 231 - Modify inhibit status](https://github.com/CTcoin-Development/SMART-Documentation/wiki/CTcoin-ccTalk-command-reference#header-231---modify-inhibit-status) for more details
 
 ## Header 229 - Read buffered credit or error codes
 Returns history of event codes for the Smart Concept in a small data buffer. This allows a host device to poll the Smart Concept at a rate lower than that of coin insertion and still not miss any credits or other events.
@@ -117,7 +117,7 @@ Returns history of event codes for the Smart Concept in a small data buffer. Thi
 
 **Received data:** [event counter] [result 1A] [result 1B] [result 2A] [result 2B] ….
 
-The Smart Concept holds the last 10 events to prevent a coin count from being missed by the host system. At power up the [event counter] is equal to 0. The [event counter] will reset to 1 after reaching 255 [result A] 1 to 255 – credit (coin no) 0 - error code [result B] for credits 0 - no sorter supported 1 to 8 - sorter path For [result B] error codes See Error and status message table for more information.
+The Smart Concept holds the last 10 events to prevent a coin count from being missed by the host system. At power up the [event counter] is equal to 0. The [event counter] will reset to 1 after reaching 255 [result A] 1 to 255 – credit (coin no) 0 - error code [result B] for credits 0 - no sorter supported 1 to 8 - sorter path For [result B] error codes See [Error and status message table](https://github.com/CTcoin-Development/SMART-Documentation/wiki/ccTalk-documentation-appendices#error-and-status-table) for more information.
 
 ## Header 228 - Modify master inhibit status
 Changes the master inhibit status in the peripheral device. The Smart Concept will reject all coins if inhibit is active. Command will be rejected if the sensor is in store mode.
@@ -138,7 +138,7 @@ Request master inhibit status in the peripheral device.
 
 **Received data:** master inhibit status
 
-See Header 228 - Modify master inhibit status for more details.
+See [Header 228 - Modify master inhibit status](https://github.com/CTcoin-Development/SMART-Documentation/wiki/CTcoin-ccTalk-command-reference#header-228---modify-master-inhibit-status) for more details.
 
 ## Header 184 - Request coin id
 Request master inhibit status in the peripheral device.
@@ -185,7 +185,7 @@ Request the system state in a binary format
 **Transmitted data:** None
 
 **Received data:** [state 1] [state 2] [state 3] [state 4]
-See System status table for more details.
+See [System status table](https://github.com/CTcoin-Development/SMART-Documentation/wiki/ccTalk-documentation-appendices#system-status-table) for more details.
 
 ## Header 95 - Modify gate enable
 Modify the enabled state of the gate handling.
