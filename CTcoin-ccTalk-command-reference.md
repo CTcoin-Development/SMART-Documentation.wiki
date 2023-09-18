@@ -14,8 +14,7 @@ For confirming the presence of a device on the bus address.
 **Received data:** ACK
 
 ## Header 253 - Address poll
-This command requests all peripheral devices for their address. The command is sent with the desti-
-nation address of 0 (broadcast). To avoid collisions, the peripheral devices do not reply with a standard
+This command requests all peripheral devices for their address. The command is sent with the destination address of 0 (broadcast). To avoid collisions, the peripheral devices do not reply with a standard
 ccTalk message but reply with the byte of the address with a delay that is proportional to the value of
 the address. The delay is specified to be (4 * device address)
 
@@ -207,7 +206,7 @@ Change a coin output solenoid (if any attached/configured)
 State 0x00 = deactivate | 0x01 = activate
 
 ## Header 90 - Store data
-Stores coin setup data (primarily enabled state) in non-volatile memory. The command will only beaccepted, if the inhibit state is false.
+Stores coin setup data (primarily enabled state) in non-volatile memory. The command will only be accepted, if the inhibit state is false.
 
 **Transmitted data:** None
 
