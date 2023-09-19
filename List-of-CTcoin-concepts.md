@@ -20,40 +20,44 @@ We also offer Multi-output sorting units, where one or more denomination can be 
 
 Finally, CTcoin offers overflow functionality, which can be used to selectively route coins to a special output. This functionality can be used to accurately sort otherwise tricky to sort coins, or as a backup container in case other containers are full.
 
-## General info on containers
+## General info on coin paths
 
-We refer to any container that is attached to a CTcoin unit for the purpose of coin collection as a bag. A bag may therefore actually be a hopper, a box, or any other container.
+For the purposes of this documentation, a coin path is any path that the coin may take once it has been counted. These paths are accessed either by deflectors, solenoid activated deflectors, or active sorting (currently only overflow).
 
-Numbering of bags is from the bag farthest from the sensor, increasing with proximity to the sensor.
-The smallest coin will usually be sorted into the bag with the lowest number. This is the case for all CTcoin SMART devices.
+A coin path may lead to a bag, box, hopper, or some other container, but that is outside of the scope of the CTcoin unit.
+
+Numbering of coin paths is from the path farthest from the sensor, increasing with proximity to the sensor.
+The smallest coin will usually be sorted into the path with the lowest number. This is the case for all CTcoin SMART devices.
 
 A CTcoin SMART device will currently have a maximum of 9 sorter paths.
 
-The overflow functionality will use the first bag after the sensor. The bag number of the overflow container will vary depending on the hardware configuration, but will always be the highest available bag number.
+The overflow functionality will use the first path after the sensor. The path number of the overflow container will vary depending on the hardware configuration, but will always be the highest available path number.
 
-If configured to do so, the CTcoin SMART concept will determine the sorting path of counted coins, which will be reported along with coin accepted events in the event buffer. A sorting path for a given coin does not guarantee that it can actually be found in the associated bag however, as the device cannot actually track the physical coin, nor is active sorting supported other than for overflow.
+If configured to do so, the CTcoin SMART concept will determine the sorting path of counted coins, which will be reported along with coin accepted events in the event buffer. A sorting path for a given coin does not guarantee that it can actually be found in the associated output however, as the device cannot actually track the physical coin, nor is active sorting supported other than for overflow.
 
-## Sorting configuration
-CTcoin SMART units have built in software support for tracking bag contents and coin sorting.
-Each bag is configured with a set of accepted coins, for example:
-A standard Euro configuration for a Basic 09 will assign one of the 8 euro denominations to each bag, with one left disabled.
+## CTcoin built-in sorting configuration
+CTcoin SMART units have built in software support for tracking how many coins have gone to each output.
+Each coin path is configured with a set of accepted coins, for example:
+A standard Euro configuration for a Basic 09 will assign one of the 8 euro denominations to each path, with one left disabled.
 
 This lets the unit accurately report where it thinks each counted coins has been deposited.
 
-Each bag can also have a set of limits applied.
+Each path can also have a set of limits applied.
+
+As an alternative to this system, implementers can build their own output tracking system. See the [coin routing](https://github.com/CTcoin-Development/SMART-Documentation/wiki/CTcoin-ccTalk-intended-usage#coin-routing) section under the **Intended usage** page.
 
 ### Hard limit
-If any bag's contents reach or exceed the configured hard limit, a **Bag full** error will be raised, which will cause the unit to stop operations.
+If the tracked output of any path reaches or exceeds the configured hard limit, a **Coin output full** error will be raised, which will cause the unit to stop operations.
 
-Once this limit has been reached for any bag, the unit will refuse to accept any coins, until new space has been made available for the denominations that would be sorted into that bag.
+Once this limit has been reached for any coin path, the unit will refuse to accept any coins, until new space has been made available for the denominations that would be sorted into that path.
 
 ### Soft limit
-The soft limit is an optional extra limit that can be applied to any bag. Exceeding this limit will not raise an error, but it will cause the bag's status to change from **Normal** to **Soft limit**.
+The soft limit is an optional extra limit that can be applied to any path. Exceeding this limit will not raise an error, but it will cause the path's status to change from **Normal** to **Soft limit**.
 
 Implementers can use this limit as a warning that the machine will reach the hard limit soon. This could be used to let the user finish a current deposit, and then disable deposits until the machine is emptied.
 
 ### Weight or coin based limits
-The above limits can either be interpreted as a limit on the number of coins allowed in a bag, or as a limit on the total weight deposited into that bag.
+The above limits can either be interpreted as a limit on the number of coins allowed through a coin path, or as a limit on the total weight deposited through that path.
 
 This can be configured as a parameter alongside the limit levels.
 
@@ -61,18 +65,18 @@ This can be configured as a parameter alongside the limit levels.
 The configuration of sorting units will be done by CTcoin for each ordered unit, depending on the customer's requirements.
 
 This configuration includes a number of settings:
-* Number of bags available (depending on hardware)
-* Which bags accept which denominations (based on customer wishes and physical limits)
+* Number of coin paths available (depending on hardware)
+* Which paths accept which denominations (based on customer wishes and physical limits)
 * Tuning of overflow functionality
 * Weights of configured denominations
 
 The CTcoin API allows implementers access to the following functionality:
-* Configuration and reading of bag limits as well as a bag's weight/coin number limit setting
-* Reading of bag accepted denomination configuration
-* Reading of number of bags
+* Configuration and reading of path limits as well as a path's weight/coin number limit setting
+* Reading of path accepted denomination configuration
+* Reading of number of coin paths
 * Reading of enabled state of overflow feature
-* Clearing of bags
-* Removing a number of coins from a bag **UPCOMING** (useful when unit can pay out coins)
-* Clearing a **Bag full** error
-* Reading bag contents
-* Reading bag statuses
+* Clearing of paths' tracked outputs
+* Removing a number of coins from a path's tracker **UPCOMING** (useful when unit can pay out coins)
+* Clearing a **Coin output full** error
+* Reading path tracker contents
+* Reading path statuses
