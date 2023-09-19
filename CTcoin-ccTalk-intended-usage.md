@@ -1,5 +1,14 @@
 ## General
 
+CTcoin suggests frequently polling the device for updated information about its state.
+
+Poll [Header 97 - Request system state](https://github.com/CTcoin-Development/SMART-Documentation/wiki/CTcoin-ccTalk-command-reference#header-97---request-system-state) to see if there are any issues present that would prevent the device from starting. Calling [Header 248 - Request status](https://github.com/CTcoin-Development/SMART-Documentation/wiki/CTcoin-ccTalk-command-reference#header-248---request-status) can tell you the specific error code that may be present.
+These commands should be used throughout operations to ensure the device is functioning correctly, and is in the correct state (such as the motors actually running during a count).
+
+[Header 229 - Read buffered credit or error codes](https://github.com/CTcoin-Development/SMART-Documentation/wiki/CTcoin-ccTalk-command-reference#header-229---read-buffered-credit-or-error-codes) should be used during a transaction to read the contents of the internal buffer, where recognized coins and new errors are reported. Polling the buffer every 100 ms during a transaction should be sufficient to ensure up to date information.
+
+[Header 10 - Request inputs](https://github.com/CTcoin-Development/SMART-Documentation/wiki/CTcoin-ccTalk-command-reference#header-10---request-inputs) can be used to poll the device for the current state of its inputs. This could be used to detect the triggering of a door switch, or the influx sensor.
+
 ## Coin routing
 
 As discussed in the section [Coin output routing](https://github.com/CTcoin-Development/SMART-Documentation/wiki/List-of-CTcoin-concepts#coin-output-routing), CTcoin units can be outfitted with a set of solenoids to affect which outputs are accessible.
