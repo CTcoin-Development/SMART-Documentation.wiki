@@ -200,7 +200,7 @@ Enable state 0x00 = disables | 0x01 = enabled This sets the enable state in the 
 ## Header 93 - Modify coin output
 Change a coin output solenoid (if any attached/configured).
 
-You can use [Header 58]() to determine which solenoid address to activate for a given coin path.
+You can use [Header 58](https://github.com/CTcoin-Development/SMART-Documentation/wiki/CTcoin-ccTalk-command-reference#header-58---get-coin-path-selector-address) to determine which solenoid address to activate for a given coin path.
 
 **Transmitted data:** [Output number] [state]
 
@@ -235,7 +235,7 @@ If the overflow feature is enabled, the highest number coin path will represent 
 nominations that are enabled in this coin path will be actively sorted by the reject solenoid.
 Note that this feature requires special hardware and software configuration to function correctly.
 
-The overflow path number will be the result of [header 57]().
+The overflow path number will be the result of [header 57](https://github.com/CTcoin-Development/SMART-Documentation/wiki/CTcoin-ccTalk-command-reference#header-57---get-coin-path-count).
 
 ## Header 67 - Get coin path enabled coins
 Get a mask of which denominations are enabled for a given coin path.
@@ -247,8 +247,8 @@ Where path number is a number from 1 to 9 denoting the path.
 **Received data:** [ mask 1 ] [ mask 2 ] [ mask 3 ] [ mask 4 ]
 
 Where mask is a 32 bit value where each bit determines whether the denomination with that position
-is enabled for the given bag. A binary 1 at bit position n means denomination n is enabled for that
-bag, a binary 0 means that it is disabled.
+is enabled for the given path. A binary 1 at bit position n means denomination n is enabled for that
+path, a binary 0 means that it is disabled.
 
 ## Header 65 - Get coin path output limits
 *Only relevant when using optional internal coin output tracking*
@@ -377,7 +377,7 @@ Request state of input lines.
 
 ## Header 5 - Not acknowledged (NACK)
 This header will be used only for response messages, when the command was not accepted for one reason or another.
-This can be caused by sending a command when the device was not expecting it (trying to save coin enabled state while transaction is running), or when attempting to access disabled features (bag related commands on unsupported versions, or devices without the feature enabled).
+This can be caused by sending a command when the device was not expecting it (trying to save coin enabled state while transaction is running), or when attempting to access disabled features (commands on unsupported versions, or devices without the feature enabled).
 
 ***NOTE: Do not send messages to the device using the not acknowledged header***
 
