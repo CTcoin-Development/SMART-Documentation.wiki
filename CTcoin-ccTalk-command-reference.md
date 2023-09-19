@@ -217,7 +217,9 @@ Stores coin setup data (primarily enabled state) in non-volatile memory. The com
 **Received data:** ACK
 
 ## Header 69 - Get coin path output weight limited
+
 *Only relevant when using optional internal coin output tracking*
+
 Gets whether a given coin output path is limited by coin weight or by number of coins.
 
 **Transmitted data:** path number
@@ -251,6 +253,7 @@ is enabled for the given path. A binary 1 at bit position n means denomination n
 path, a binary 0 means that it is disabled.
 
 ## Header 65 - Get coin path output limits
+
 *Only relevant when using optional internal coin output tracking*
 
 Gets the content limits for a given path number. Content limits represent either a number of coins or
@@ -263,7 +266,9 @@ Where path number is between 1 and 9 denoting the path.
 **Received data:** [ soft limit ] [ hard limit ]
 
 ## Header 64 - Get coin path tracker contents
+
 *Only relevant when using optional internal coin output tracking*
+
 Gets the current contents of a given coin path
 
 **Transmitted data:** [ path number ]
@@ -273,6 +278,7 @@ Where path number is between 1 and 9 denoting the path.
 **Received data:** [ contents 1 ] [ contents 2 ] [ contents 3 ] [ contents 4 ]
 
 ## Header 63 - Adjust coin path tracked contents
+
 *Only relevant when using optional internal coin output tracking*
 
 ***NOTE: This feature is currently not implemented***
@@ -288,6 +294,7 @@ negative).
 **Received data:** ACK or NACK
 
 ## Header 62 - Clear coin path tracker
+
 *Only relevant when using optional internal coin output tracking*
 
 Clears the contents of coin paths(s)
@@ -300,6 +307,7 @@ overflow path if overflow is enabled.
 **Received data:** ACK
 
 ## Header 61 - Get coin path status
+
 *Only relevant when using optional internal coin output tracking*
 
 Gets the status of each coin path in the machine
@@ -315,6 +323,7 @@ The status for each path is encoded in one byte. Possible states are:
 * 3 - Enabled, hard limit exceeded (output full)
 
 ## Header 60 - Acknowledge sorting status
+
 *Only relevant when using optional internal coin output tracking*
 
 Clears output full error status.
@@ -324,6 +333,7 @@ Clears output full error status.
 **Received data:** ACK
 
 ## Header 59 - Get Denomination Weight
+
 *Only relevant when using optional internal coin output tracking*
 
 Gets the configured weight of a given denomination.
