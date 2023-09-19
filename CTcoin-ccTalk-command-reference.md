@@ -237,7 +237,7 @@ Note that this feature requires special hardware and software configuration to f
 
 The overflow path number will be the result of [header 57](https://github.com/CTcoin-Development/SMART-Documentation/wiki/CTcoin-ccTalk-command-reference#header-57---get-coin-path-count).
 
-## Header 67 - Get coin path enabled coins
+## Header 67 - Get coin path enabled denominations
 Get a mask of which denominations are enabled for a given coin path.
 
 **Transmitted data:** [ path number ]
@@ -252,6 +252,7 @@ path, a binary 0 means that it is disabled.
 
 ## Header 65 - Get coin path output limits
 *Only relevant when using optional internal coin output tracking*
+
 Gets the content limits for a given path number. Content limits represent either a number of coins or
 a total weight of coins given in centigrams.
 
@@ -273,6 +274,7 @@ Where path number is between 1 and 9 denoting the path.
 
 ## Header 63 - Adjust coin path tracked contents
 *Only relevant when using optional internal coin output tracking*
+
 ***NOTE: This feature is currently not implemented***
 
 Removes a number of a given denomination from path.
@@ -287,6 +289,7 @@ negative).
 
 ## Header 62 - Clear coin path tracker
 *Only relevant when using optional internal coin output tracking*
+
 Clears the contents of coin paths(s)
 
 **Transmitted data:** [ path number ]
@@ -298,6 +301,7 @@ overflow path if overflow is enabled.
 
 ## Header 61 - Get coin path status
 *Only relevant when using optional internal coin output tracking*
+
 Gets the status of each coin path in the machine
 
 **Transmitted data:** none
@@ -312,6 +316,7 @@ The status for each path is encoded in one byte. Possible states are:
 
 ## Header 60 - Acknowledge sorting status
 *Only relevant when using optional internal coin output tracking*
+
 Clears output full error status.
 
 **Transmitted data:** none
@@ -320,6 +325,7 @@ Clears output full error status.
 
 ## Header 59 - Get Denomination Weight
 *Only relevant when using optional internal coin output tracking*
+
 Gets the configured weight of a given denomination.
 Weight is used for the optional internal output limiting system.
 Weights are returned in centigrams (100ths of a gram), as an unsigned 16 bit integer.
