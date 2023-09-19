@@ -12,3 +12,4 @@ By CTcoin A/S
 
 
 ![ctcoin-logo](https://www.ctcoin.com/wp-content/uploads/2017/06/ctcoin-logo.png)
+![ctcoin-logo](https://github.com/CTcoin-Development/SMART-Documentation/assets/94459949/09f27d84-e6e7-49ec-a6a0-93913f49412d)
