@@ -11,4 +11,4 @@ By CTcoin A/S
 **Support:** [support@ctcoin.com](mailto:support@ctcoin.com)
 
 
-![ctcoin-logo](https://github.com/CTcoin-Development/SMART-Documentation/assets/94459949/076a8f02-c837-448f-9856-23d5388d88d5)
+![ctcoin-logo](https://www.ctcoin.com/wp-content/uploads/2017/06/ctcoin-logo.png)
