@@ -1,3 +1,100 @@
+# ccTalk general description
+
+The communication protocol implemented in the CTcoin SmartConcept is compatible with ccTalk®.
+The specification used for the implementation of the protocol is as follows:
+
+**ccTalk Serial Communication Protocol Generic Specification Issue 4.7**
+
+ccTalk® is a serial communication protocol, developed by Coin Controls Ltd. for low transmission velocity control networks. It has been designed to allow the interconnection of different cash mechanisms (validators, hoppers, etc.) on a simple bus of two lines (one line for bidirectional data and a ground line) in its native form.
+The Smart Concept supports the native interface, but also via a USB connection. The ccTalk® is an open standard and, therefore, can be used without any license fees or rights.
+
+## Communication characteristics
+The communication is asynchronous and half-duplex, that is, more than one element cannot be transmitted on the data line at the same time. The timing of the communication is standard industrial RS232. The RS232 communication has several parameters that can be configured. The CTcoin Smart Concept is configured as such:
+
+USB: 9600 bauds, 1 start bit, 8 data bits, no parity and 1 stop bit.
+
+Native: 9600 bauds, 1 start bit, 8 data bits, no parity and 1 stop bit.
+
+The message format is as follows:
+
+[ Destination address ]
+
+[ No. of data bytes ]
+
+[ Source address ]
+
+[ Header ]
+
+[ Data 1 ]
+
+[ Data 2 ]
+
+….
+
+[ Data N ]
+
+[Checksum]
+
+Every communication is a sequence of Transmit and Reply.
+
+### Destination address
+The range of destination addresses goes from 0 to 255 (of which corresponds to the CTcoin SmartConcept addresses as explained below).
+
+0: Used in messages which affect all devices.
+
+The scope of commands supported for this is limited.
+
+1: Address to the Machine/Host
+
+2: Default address of the CTcoin Smart Concept
+
+3 to 255: Address of other types of devices.
+
+### Number of data bytes
+
+Each message can contain 0 to 255 data bytes. The value indicates the number of data bytes in the message, and not the total length of the message. A value of 0 indicates that there are no data bytes attached to the message. The minimum number of bytes in a message is 5 bytes when number of data bytes is 0 and mandatory message components are included.
+
+### Source address
+The range of source addresses goes from 1 to 255 (which correspond to the CTcoin Smart Concept addresses as explained below).
+
+1: Address to the Machine/Host
+
+2: Default address of the CTcoin Smart Concept
+
+3 to 255: Address of other types of devices.
+
+### Header
+
+The header byte range goes from 0 to 255. The “0” header value is defined as a return message and should only ever be sent by the CTcoin Smart Concept as a reply to another message. The CTcoin Smart Concept will either respond with the “0” (Return) header, or the “Negative acknowledgement” (NACK) header in case of failure (See command list for further information).
+
+### Data
+The range of values that each one of the data bytes can take is 0 to 255. Any data format e.g. binary, ASCII etc. may be used.
+
+### Checksum
+The checksum byte is the value needed for the modulo of the sum of all message bytes by 256 to equal 0. For example:
+
+The message: [01][00][02][00] will be followed by checksum [253]
+
+because 1 + 0 + 2 + 0 + 253 = 256 = 0
+
+The message: [01][01][02][251][127] will be followed by checksum [130]
+
+Because 1 + 1 + 2 + 251 + 127 + 130 = 512 = 0
+
+## Timing requirements
+
+### Timing between bytes
+
+The maximum time between two bytes in a message is set at 50ms. The receiver in the program will reset the message and prepare to receive a new message if this limit is exceeded.
+
+### Message reply timing
+The maximum time before a command reply message is started may differ depending on the command that needs to be processed by the Smart Concept device.
+
+
+### Minimum time from power up till first command
+
+The Smart Concept has a built-in initialization system that needs to be processed before any commands will be processed. The initialization should be over after 3.5 seconds.
+
 # CTcoin ccTalk command reference
 
 This is a description of all the commands that are implemented in the CTcoin ccTalk protocol.
