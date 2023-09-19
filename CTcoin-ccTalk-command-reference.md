@@ -209,6 +209,15 @@ State 0x00 = deactivate | 0x01 = activate
 
 Setting output number 0 to either false or true will deactivate all solenoids.
 
+## Header 92 - Get solenoid states
+Gets the current enabled state of the output solenoids.
+
+**Transmitted data:** none
+
+**Received data:** Solenoid state mask
+
+The returned byte is a bitmask of the enabled states of output solenoids, with bit 0 representing solenoid 1.
+
 ## Header 90 - Store data
 Stores coin setup data (primarily enabled state) in non-volatile memory. The command will only be accepted, if the inhibit state is false.
 
