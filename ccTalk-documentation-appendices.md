@@ -19,8 +19,8 @@
 | 26  | Reject sensor blocked                    | Observe                  | -         |
 | 33  | Supply voltage outside operating limits  | Observe                  | X         |
 | 35  | Motor exception                          | Retry start              | -         |
-| 40  | All bags full                            | Empty bags               | -         |
-| 41  | Bag hard limit reached                   | Acknowledge and/or empty | -         |
+| 40  | Cannot sort coin                         | Clear output trackers    | -         |
+| 41  | Coin path hard limit reached             | Acknowledge and/or empty | -         |
 | 161 | Bowl open                                | Retry clean              | X         |
 | 162 | Sensor entering store mode               | Wait                     | -         |
 | 163 | Sensor leaving store mode                | -                        | -         |
@@ -54,7 +54,7 @@
 | 2    | 5   | Reserved                                                     |
 | 2    | 6   | Sensor blocked                                               |
 | 2    | 7   | No communication to sensor                                   |
-| 3    | 0   | Any bag full                                                 |
+| 3    | 0   | Any coin path limit reached                                  |
 | 3    | 1   | Reserved                                                     |
 | 3    | 2   | Reserved                                                     |
 | 3    | 3   | Reserved                                                     |
