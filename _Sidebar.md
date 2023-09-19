@@ -1,6 +1,6 @@
 By CTcoin A/S
 
-[ctcoin.com](ctcoin.com)
+[ctcoin.com](https://ctcoin.com)
 
 **Holkebjergvej 138, DK-5250 Odense SV**
 
