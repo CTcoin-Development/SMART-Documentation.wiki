@@ -198,12 +198,16 @@ Enable state 0x00 = disables | 0x01 = enabled This sets the enable state in the 
 *Only for systems configured with a gate system.
 
 ## Header 93 - Modify coin output
-Change a coin output solenoid (if any attached/configured)
+Change a coin output solenoid (if any attached/configured).
+
+You can use [Header 58]() to determine which solenoid address to activate for a given coin path.
 
 **Transmitted data:** [Output number] [state]
 
 **Received data:** ACK
 State 0x00 = deactivate | 0x01 = activate
+
+Setting output number 0 to either false or true will deactivate all solenoids.
 
 ## Header 90 - Store data
 Stores coin setup data (primarily enabled state) in non-volatile memory. The command will only be accepted, if the inhibit state is false.
@@ -212,36 +216,33 @@ Stores coin setup data (primarily enabled state) in non-volatile memory. The com
 
 **Received data:** ACK
 
-## Header 69 - Get overflow feature enabled status
-Get whether the overflow feature is currently enabled on the connected device.
+## Header 69 - Get coin path output weight limited
+*Only relevant when using optional internal coin output tracking*
+Gets whether a given coin output path is limited by coin weight or by number of coins.
 
-**Transmitted data:** None
+**Transmitted data:** path number
 
-**Received data:** 1 or 0
+**Received data:** 0x01 for weight limited, 0x00 for number limited
 
-If the overflow feature is enabled, the highest number bag will represent the overflow container. De-
-nominations that are enabled in this bag will be actively sorted by the reject solenoid.
+## Header 68 - Get overflow feature enabled
+Queries the device for the presence of the overflow feature.
+
+**Transmitted data:** none
+
+**Received data:** 0x01 if enabled, 0x00 if disabled
+
+If the overflow feature is enabled, the highest number coin path will represent the overflow container. De-
+nominations that are enabled in this coin path will be actively sorted by the reject solenoid.
 Note that this feature requires special hardware and software configuration to function correctly.
 
-## Header 68 - Set bag enabled coins
-Set which denominations are enabled for a given bag.
+The overflow path number will be the result of [header 57]().
 
-**Transmitted data:** [ bag number ] [ mask 1 ] [ mask 2 ] [ mask 3 ] [ mask 4 ]
+## Header 67 - Get coin path enabled coins
+Get a mask of which denominations are enabled for a given coin path.
 
-Where bag number is a number from 1 to 9 denoting the bag. And mask is a 32 bit value where each
-bit determines whether the denomination with that position is enabled for the given bag. A binary 1
-at bit position n enables the denomination at that position for that bag, a binary 0 disables it.
+**Transmitted data:** [ path number ]
 
-**Received data:** ACK or NACK
-
-Will respond with NACK if invalid bag number is used.
-
-## Header 67 - Get bag enabled coins
-Get a mask of which denominations are enabled for a given bag.
-
-**Transmitted data:** [ bag number ]
-
-Where bag number is a number from 1 to 9 denoting the bag.
+Where path number is a number from 1 to 9 denoting the path.
 
 **Received data:** [ mask 1 ] [ mask 2 ] [ mask 3 ] [ mask 4 ]
 
@@ -249,87 +250,97 @@ Where mask is a 32 bit value where each bit determines whether the denomination 
 is enabled for the given bag. A binary 1 at bit position n means denomination n is enabled for that
 bag, a binary 0 means that it is disabled.
 
-## Header 66 - Set bag limits
-Sets the content limits for a given bag number. Content limits represent either a number of coins or a
-total weight of coins given in grams.
+## Header 65 - Get coin path output limits
+*Only relevant when using optional internal coin output tracking*
+Gets the content limits for a given path number. Content limits represent either a number of coins or
+a total weight of coins given in centigrams.
 
-***Note: Bag must be emptied before limits are changed, not doing so will result in failure.***
+**Transmitted data:** [ path number ]
 
-**Transmitted data:** [ bag number ] [ soft limit ] [ hard limit ]
-
-Where:
-* Bag number is a byte containing the number of the bag to modify
-* Soft limit is a uint32 representing the limit at which the device will start warning about nearly
-full bags.
-* Hard limit is a uint32 representing the point where the bag is considered full and the device will
-reject further coins.
-
-**Received data:** ACK or NACK
-
-ACK received if limits successfully changed. NACK received if limits not changed (likely because bag
-was not empty).
-
-## Header 65 - Get bag limits
-Gets the content limits for a given bag number. Content limits represent either a number of coins or
-a total weight of coins given in grams.
-
-**Transmitted data:** [ bag number ]
-
-Where bag number is between 1 and 9 denoting the bag.
+Where path number is between 1 and 9 denoting the path.
 
 **Received data:** [ soft limit ] [ hard limit ]
 
-## Header 64 - Get bag contents
-Gets the current contents of a given bag
+## Header 64 - Get coin path tracker contents
+*Only relevant when using optional internal coin output tracking*
+Gets the current contents of a given coin path
 
-**Transmitted data:** [ bag number ]
+**Transmitted data:** [ path number ]
 
-Where bag number is between 1 and 9 denoting the bag.
+Where path number is between 1 and 9 denoting the path.
 
 **Received data:** [ contents 1 ] [ contents 2 ] [ contents 3 ] [ contents 4 ]
 
-## Header 63 - Adjust bag contents
+## Header 63 - Adjust coin path tracked contents
+*Only relevant when using optional internal coin output tracking*
 ***NOTE: This feature is currently not implemented***
 
-Removes a number of a given denomination from bag.
+Removes a number of a given denomination from path.
 
-**Transmitted data:** [ bag number ] [ denomination number ] [ count 1 ] [ count 2 ]
+**Transmitted data:** [ path number ] [ denomination number ] [ count 1 ] [ count 2 ]
 
-Where bag number is between 1 and 9, denomination number is the internal index of the given de-
+Where path number is between 1 and 9, denomination number is the internal index of the given de-
 nomination, and count is an int16 denoting the number of coins to add (if positive) or remove (if
 negative).
 
 **Received data:** ACK or NACK
 
-## Header 62 - Clear bag
-Clears the contents of bag(s)
+## Header 62 - Clear coin path tracker
+*Only relevant when using optional internal coin output tracking*
+Clears the contents of coin paths(s)
 
-**Transmitted data:** [ bag number ]
+**Transmitted data:** [ path number ]
 
-Where bag number is between 1 and 9. Setting to 0 clears all bags if enabled. 1 represents the
-overflow bag if overflow is enabled.
+Where coin path number is between 1 and 9. Setting to 0 clears all paths if enabled. 1 represents the
+overflow path if overflow is enabled.
 
 **Received data:** ACK
 
-## Header 61 - Get bags status
-Gets the status of each bag in the machine
+## Header 61 - Get coin path status
+*Only relevant when using optional internal coin output tracking*
+Gets the status of each coin path in the machine
 
 **Transmitted data:** none
 
-**Received data:** [ bag 1 status ] [ bag 2 status ] ... [ bag 9 status ]
+**Received data:** [ path 1 status ] [ path 2 status ] ... [ path 9 status ]
 
-The status for each bag is encoded in one byte. Possible states are:
+The status for each path is encoded in one byte. Possible states are:
 * 0 - Enabled, not full
 * 1 - Disabled
 * 2 - Enabled, soft limit exceeded
-* 3 - Enabled, hard limit exceeded (bag full)
+* 3 - Enabled, hard limit exceeded (output full)
 
-## Header 60 - Acknowledge bags status
-Clears bag full error status.
+## Header 60 - Acknowledge sorting status
+*Only relevant when using optional internal coin output tracking*
+Clears output full error status.
 
 **Transmitted data:** none
 
 **Received data:** ACK
+
+## Header 59 - Get Denomination Weight
+*Only relevant when using optional internal coin output tracking*
+Gets the configured weight of a given denomination.
+Weight is used for the optional internal output limiting system.
+Weights are returned in centigrams (100ths of a gram), as an unsigned 16 bit integer.
+
+**Transmitted data:** Denomination number, 1-30
+
+**Received data:** [ Weight LSB ] [ Weight MSB ]
+
+## Header 58 - Get Coin Path Selector Address
+Gets the solenoid address that enables a given coin path.
+
+**Transmitted data:** Coin path number, 1-9
+
+**Received data:** Address, 2-8
+
+## Header 57 - Get Coin Path Count
+Gets the number of configured coin paths.
+
+**Transmitted data:** none
+
+**Received data:** Number of configured coin paths, 0-9
 
 ## Header 11 - Modify outputs
 Change the state of OUT0 and OUT1 on I/O connector
