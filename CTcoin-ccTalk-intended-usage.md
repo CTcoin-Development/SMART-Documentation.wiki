@@ -9,6 +9,22 @@ These commands should be used throughout operations to ensure the device is func
 
 [Header 10 - Request inputs](https://github.com/CTcoin-Development/SMART-Documentation/wiki/CTcoin-ccTalk-command-reference#header-10---request-inputs) can be used to poll the device for the current state of its inputs. This could be used to detect the triggering of a door switch, or the influx sensor.
 
+## Accepting coins
+
+Start accepting coins by setting [Master inhibit state to 1](https://github.com/CTcoin-Development/SMART-Documentation/wiki/CTcoin-ccTalk-command-reference#header-228---modify-master-inhibit-status).
+
+The pickup wheel will start, and the sensor will begin accepting coins. It's normal for the pickup wheel to occasionally reverse direction for a moment. This is done if the device has not detected a coin for a few seconds, in an attempt to shake any stuck coins loose.
+
+To avoid issues that might arise from a connection issue between the PC and the unit, the CTcoin SMART unit will automatically stop accepting coins if it doesn't receive a command for 500 ms.
+
+Monitor the event buffer for incoming coins or error events with [header 229](https://github.com/CTcoin-Development/SMART-Documentation/wiki/CTcoin-ccTalk-command-reference#header-229---read-buffeed-credit-or-error-codes). Create a loop where this check runs regularly, we suggest every 100 ms, which will keep the connection to the unit alive, and make sure any events are detected.
+
+**NOTE: CTcoin uses an event buffer with space for 10 events, other manufacturers use different event buffer sizes**
+
+It may also make sense to monitor other device information like [device status](https://github.com/CTcoin-Development/SMART-Documentation/wiki/CTcoin-ccTalk-command-reference#header-248---request-status) to check for any errors, [device state](https://github.com/CTcoin-Development/SMART-Documentation/wiki/CTcoin-ccTalk-command-reference#header-97---request-system-state) for other device information, or [input state](https://github.com/CTcoin-Development/SMART-Documentation/wiki/CTcoin-ccTalk-command-reference#header-10---request-inputs) if using any of the digital inputs e.g. for door switches.
+
+When you wish to stop accepting coins, set master inhibit to 0.
+
 ## Coin routing
 
 As discussed in the section [Coin output routing](https://github.com/CTcoin-Development/SMART-Documentation/wiki/List-of-CTcoin-concepts#coin-output-routing), CTcoin units can be outfitted with a set of solenoids to affect which outputs are accessible.
