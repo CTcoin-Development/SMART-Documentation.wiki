@@ -339,8 +339,7 @@ Queries the device for the presence of the overflow feature.
 
 **Received data:** 0x01 if enabled, 0x00 if disabled
 
-If the overflow feature is enabled, the highest number coin path will represent the overflow container. De-
-nominations that are enabled in this coin path will be actively sorted by the reject solenoid.
+If the overflow feature is enabled, the highest number coin path will represent the overflow container. Denominations that are enabled in this coin path will be actively sorted by the reject solenoid.
 Note that this feature requires special hardware and software configuration to function correctly.
 
 The overflow path number will be the result of [header 57](https://github.com/CTcoin-Development/SMART-Documentation/wiki/CTcoin-ccTalk-command-reference#header-57---get-coin-path-count).
@@ -357,6 +356,19 @@ Where path number is a number from 1 to 9 denoting the path.
 Where mask is a 32 bit value where each bit determines whether the denomination with that position
 is enabled for the given path. A binary 1 at bit position n means denomination n is enabled for that
 path, a binary 0 means that it is disabled.
+
+## Header 66 - Set coin path output limits
+
+*Only relevant when using optional internal coin output tracking*
+
+Sets the content limits for a given path number. Content limits represent either a number of coins or
+a total weight of coins given in centigrams.
+
+**Transmitted data:** [ path number ] [ soft limit LSB ] [..] [..] [ soft limit MSB ] [ hard limit LSB ] [..] [..] [ hard limit MSB ]
+
+Where path number is between 1 and 9 denoting the path, and limits are 32 bit unsigned integers (split into 4).
+
+**Received data:** ACK if accepted, NAK if invalid output, or output not empty.
 
 ## Header 65 - Get coin path output limits
 
@@ -393,8 +405,7 @@ Removes a number of a given denomination from path.
 
 **Transmitted data:** [ path number ] [ denomination number ] [ count 1 ] [ count 2 ]
 
-Where path number is between 1 and 9, denomination number is the internal index of the given de-
-nomination, and count is an int16 denoting the number of coins to add (if positive) or remove (if
+Where path number is between 1 and 9, denomination number is the internal index of the given denomination, and count is an int16 denoting the number of coins to add (if positive) or remove (if
 negative).
 
 **Received data:** ACK or NACK
