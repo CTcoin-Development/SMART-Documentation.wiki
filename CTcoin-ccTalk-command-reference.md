@@ -399,7 +399,7 @@ Where path number is between 1 and 9 denoting the path.
 
 *Only relevant when using optional internal coin output tracking*
 
-***NOTE: This feature is currently not implemented***
+***NOTE: This feature is introduced in SMART sensor firmware v2.3.0, controller firmware v1.1.0***
 
 Removes a number of a given denomination from path.
 
@@ -408,7 +408,12 @@ Removes a number of a given denomination from path.
 Where path number is between 1 and 9, denomination number is the internal index of the given denomination, and count is an int16 denoting the number of coins to add (if positive) or remove (if
 negative).
 
-**Received data:** ACK or NACK
+**Received data:** ACK or NACK [ Payload 0 is 0 if ACK, error code if NACK]
+
+Error codes are:
+* 10 - Path number is < 0 or > 9, or selected output is weight limited (contents of weight limited outputs cannot be adjusted).
+* 20 - Adjusting the contents would exceed the output hard limit or bring the contents below 0.
+
 
 ## Header 62 - Clear coin path tracker
 
