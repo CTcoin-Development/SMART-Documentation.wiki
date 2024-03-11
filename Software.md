@@ -6,6 +6,20 @@ It is currently in a prerelease state as it's under active development. You can 
 
 Manual and usage guide are under development.
 
+### Prerequisites
+**Windows**
+
+Silicon Labs CP210x driver can be found [here](https://www.silabs.com/developers/usb-to-uart-bridge-vcp-drivers?tab=downloads), and must be installed for the device to work.
+
+**Linux**
+
+Support for the Silicon Labs CP210x USB-Serial converter has been included in the Linux kernel since version 2.6.12.
+It may be necessary to add the user to the *tty* and *dialout* groups:
+
+`sudo usermod -a -G tty user_name`
+
+`sudo usermod -a -G dialout user_name`
+
 ### OS Support
 
 SmartSuite is developed and primarily tested under Microsoft Windows 10/11 (64-bit). Prerelease versions will primarily target this platform.
