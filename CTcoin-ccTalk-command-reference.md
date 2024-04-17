@@ -393,7 +393,7 @@ Gets the current contents of a given coin path
 
 Where path number is between 1 and 9 denoting the path.
 
-**Received data:** [ contents 1 ] [ contents 2 ] [ contents 3 ] [ contents 4 ]
+**Received data:** [ contents 1 (LSB) ] [ contents 2 ] [ contents 3 ] [ contents 4 (MSB) ]
 
 ## Header 63 - Adjust coin path tracked contents
 
