@@ -423,8 +423,7 @@ Clears the contents of coin paths(s)
 
 **Transmitted data:** [ path number ]
 
-Where coin path number is between 1 and 9. Setting to 0 clears all paths if enabled. 1 represents the
-overflow path if overflow is enabled.
+Where coin path number is between 1 and 9. Setting to 0 clears all paths.
 
 **Received data:** ACK
 
