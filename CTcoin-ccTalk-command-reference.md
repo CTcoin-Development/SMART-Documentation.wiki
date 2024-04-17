@@ -403,10 +403,12 @@ Where path number is between 1 and 9 denoting the path.
 
 Removes a number of a given denomination from path.
 
-**Transmitted data:** [ path number ] [ denomination number ] [ count 1 ] [ count 2 ]
+**Transmitted data:** [ path number ] [ count 1 ] [ count 2 ]
 
-Where path number is between 1 and 9, denomination number is the internal index of the given denomination, and count is an int16 denoting the number of coins to add (if positive) or remove (if
+Where path number is between 1 and 9, and count is an int16 denoting the number of coins to add (if positive) or remove (if
 negative).
+
+***NOTE: This command is not supported for outputs that track weight***
 
 **Received data:** ACK or NACK [ Payload 0 is 0 if ACK, error code if NACK]
 
