@@ -28,6 +28,8 @@ Windows 32-bit releases will eventually be available publicly.
 
 Linux x86(-64) releases will be available once functionality has been properly validated.
 
+**NOTE: There is a potential known issue in SmartSuite v0.10.x that causes communications issues with the CTcoin SMART units on systems with AMD Ryzen processors**
+
 ### CTcoin SMART firmware support
 
 SmartSuite is designed for the latest versions of CTcoin firmware, and may have issues running with older firmware versions.
