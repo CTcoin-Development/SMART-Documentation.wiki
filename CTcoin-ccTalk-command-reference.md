@@ -213,7 +213,15 @@ Returns history of event codes for the Smart Concept in a small data buffer. Thi
 
 **Received data:** [event counter] [result 1A] [result 1B] [result 2A] [result 2B] ….
 
-The Smart Concept holds the last 10 events to prevent a coin count from being missed by the host system. At power up the [event counter] is equal to 0. The [event counter] will reset to 1 after reaching 255 [result A] 1 to 255 – credit (coin no) 0 - error code [result B] for credits 0 - no sorter supported 1 to 8 - sorter path For [result B] error codes See [Error and status message table](https://github.com/CTcoin-Development/SMART-Documentation/wiki/ccTalk-documentation-appendices#error-and-status-table) for more information.
+The Smart Concept holds the last 10 events to prevent a coin count from being missed by the host system. 
+
+At power up the [event counter] is equal to 0. The [event counter] will reset to 1 after reaching 255.
+
+Each event has an A and a B byte where A describes the event type, and B contains additional information.
+
+**If A = 0 the event is an error**, B contains the status code, see [Error and status message table](https://github.com/CTcoin-Development/SMART-Documentation/wiki/ccTalk-documentation-appendices#error-and-status-table) for more information.
+
+**If A > 0 the event is a counted coin**, B contains the sorter path for the counted coin, (1-8 for configured units).
 
 ## Header 228 - Modify master inhibit status
 Changes the master inhibit status in the peripheral device. The Smart Concept will reject all coins if inhibit is active. Command will be rejected if the sensor is in store mode.
