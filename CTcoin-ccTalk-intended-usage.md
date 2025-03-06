@@ -33,6 +33,7 @@ As discussed in the section [Coin output routing](https://github.com/CTcoin-Deve
 
 <details>
 <summary><b>Structure and procedure</b></summary>
+
 These solenoids are accessed using [ccTalk header 93](https://github.com/CTcoin-Development/SMART-Documentation/wiki/CTcoin-ccTalk-command-reference#header-93---modify-coin-output). Setting any solenoid active using this command will cause it to activate the next time the unit starts counting.
 
 For multi-output sorting units, it makes sense for multiple solenoids to be active at a time, while multi-output non-sorting units should only have one solenoid active at at time.
