@@ -302,6 +302,17 @@ Enable state 0x00 = disables | 0x01 = enabled This sets the enable state in the 
 
 *Only for systems configured with a gate system.
 
+## Header 94 - Request gate enable
+Request the enabled state of the gate handling.
+
+**Transmitted data:** None
+
+**Received data:** [enable state]
+
+Enable state 0x00 = disabled | 0x01 = enabled
+
+*Only for systems configured with a gate system.
+
 ## Header 93 - Modify coin output
 Change a coin output solenoid (if any attached/configured).
 
