@@ -171,6 +171,7 @@ Return the software version in the device. Return data format is major.minor.bui
 **Received data:** ASCII
 
 ## Header 231 - Modify inhibit status
+This command enables or disables the denominations on the SmartSensor for counting, based on the coin inhibit mask transmitted.
 Set the coin inhibit mask (non-volatile). The Smart Concept supports up to 30 coins at this moment, hence the 4 inhibit masks. Command will be rejected if the sensor is in store mode.
 
 **Transmitted data:** [inhibit mask 1] [inhibit mask 2] [inhibit mask 3] [inhibit mask 4]
