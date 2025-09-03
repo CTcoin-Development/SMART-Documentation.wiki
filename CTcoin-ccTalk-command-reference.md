@@ -315,7 +315,8 @@ Enable state 0x00 = disabled | 0x01 = enabled
 *Only for systems configured with a gate system.
 
 ## Header 93 - Modify coin output
-Change a coin output solenoid (if any attached/configured).
+Change a coin output solenoid enabled state (if any attached are/configured).
+If a solenoid is enabled, it will activate once a count is started with command 228 - Modify master inhibit status.
 
 You can use [Header 58](https://github.com/CTcoin-Development/SMART-Documentation/wiki/CTcoin-ccTalk-command-reference#header-58---get-coin-path-selector-address) to determine which solenoid address to activate for a given coin path.
 
