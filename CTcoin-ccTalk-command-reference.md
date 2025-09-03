@@ -225,7 +225,8 @@ Each event has an A and a B byte where A describes the event type, and B contain
 **If A > 0 the event is a counted coin**, B contains the sorter path for the counted coin, (1-8 for configured units).
 
 ## Header 228 - Modify master inhibit status
-Changes the master inhibit status in the peripheral device. The Smart Concept will reject all coins if inhibit is active. Command will be rejected if the sensor is in store mode.
+Command which starts or stops a coin count, by starting the pickup wheel and setting the SmartSensor in counting mode. When master inhibit status is deactivated, the SmartSensor will reject all coins passing by the sensor.
+Command will be rejected if the SmartSensor is in store mode.
 
 **Transmitted data:** master inhibit status
 
@@ -316,7 +317,8 @@ Enable state 0x00 = disabled | 0x01 = enabled
 
 ## Header 93 - Modify coin output
 Change a coin output solenoid enabled state (if any attached are/configured).
-If a solenoid is enabled, it will activate once a count is started with command 228 - Modify master inhibit status.
+If one or more solenoids are enabled they will activate once a count is started with command 228 - Modify master inhibit status.
+3 seconds after a count is stopped, with command 228, the enabled solenoids will deactivate again.
 
 You can use [Header 58](https://github.com/CTcoin-Development/SMART-Documentation/wiki/CTcoin-ccTalk-command-reference#header-58---get-coin-path-selector-address) to determine which solenoid address to activate for a given coin path.
 
