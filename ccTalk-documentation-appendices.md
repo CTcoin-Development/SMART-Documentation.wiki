@@ -12,7 +12,7 @@
 | 11  | Sensor not ready                         | Wait                     | X         |
 | 12  | Reject coin not cleared / Sensor blocked | Observe                  | X         |
 | 13  | Validation sensor not ready              | Wait                     | X         |
-| 14  | Sensor blocked or turned sideways        | Observe                  | X         |
+| 14  | Sensor blocked or turned sideways        | Unblock or turn sensor   | X         |
 | 15  | Rail stop                                | Observe                  | X         |
 | 24  | Reject coin repeat (possible fraud)      | -                        | -         |
 | 25  | Reject slug                              | -                        | -         |
