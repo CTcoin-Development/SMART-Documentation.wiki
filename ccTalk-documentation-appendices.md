@@ -24,7 +24,7 @@
 | 161 | Bowl open                                | Retry clean              | X         |
 | 162 | Sensor entering store mode               | Wait                     | -         |
 | 163 | Sensor leaving store mode                | -                        | -         |
-| 180 | Controller-host communication timeout    | Retry                    | -         |
+| 180 | ccTalk communication timeout             | Retry                    | -         |
 
 # System status table
 
