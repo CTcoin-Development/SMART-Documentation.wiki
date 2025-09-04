@@ -286,12 +286,12 @@ Start a cleaning cycle on the Smart Concept (not all devices support cleaning).
 
 **Received data:** ACK
 ## Header 97 - Request system state
-Request the system state in a binary format
+Request the system state in a binary format.
 
 **Transmitted data:** None
 
 **Received data:** [state 1] [state 2] [state 3] [state 4]
-See [System status table](https://github.com/CTcoin-Development/SMART-Documentation/wiki/ccTalk-documentation-appendices#system-status-table) for more details.
+See [System status table](https://github.com/CTcoin-Development/SMART-Documentation/wiki/ccTalk-documentation-appendices#system-status-table) for more details. To get the sensor state convert the last 4 bits of state/byte 4.
 
 ## Header 95 - Modify gate enable
 Modify the enabled state of the gate handling.
