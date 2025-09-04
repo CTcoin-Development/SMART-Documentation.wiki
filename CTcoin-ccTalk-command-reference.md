@@ -343,7 +343,8 @@ Gets the current enabled state of the output solenoids.
 
 **Received data:** Solenoid state mask
 
-The returned byte is a bitmask of the enabled states of output solenoids, with bit 0 representing solenoid 1.
+The returned byte is a bitmask of the enabled states of output solenoids, with bit 1 representing output solenoid 1. 
+As bit 0 is reserved for the gate.
 
 ## Header 90 - Store data
 Stores coin setup data (primarily enabled state) in non-volatile memory. The command will only be accepted, if the inhibit state is false.
