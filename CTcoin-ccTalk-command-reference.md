@@ -306,6 +306,7 @@ Enable state 0x00 = disables | 0x01 = enabled This sets the enable state in the 
 
 ## Header 94 - Request gate enable
 Request the enabled state of the gate handling.
+**Note: Only for systems configured with a gate system.**
 
 **Transmitted data:** None
 
@@ -313,7 +314,7 @@ Request the enabled state of the gate handling.
 
 Enable state 0x00 = disabled | 0x01 = enabled
 
-*Only for systems configured with a gate system.
+
 
 ## Header 93 - Modify coin output
 Change a coin output solenoid enabled state (if any attached are/configured).
@@ -324,10 +325,16 @@ You can use [Header 58](https://github.com/CTcoin-Development/SMART-Documentatio
 
 **Transmitted data:** [Output number] [state]
 
-**Received data:** ACK
-State 0x00 = deactivate | 0x01 = activate
+Transmitted state 0x00 = deactivate or 0x01 = activate
 
 Setting output number 0 to either false or true will deactivate all solenoids.
+
+**Received data:** ACK or NACK
+
+NACK when:
+- Transmitted data is less than 2 bytes
+- When the unit only has one output configured
+- If the unit is already changing solenoid state
 
 ## Header 92 - Get solenoid states
 Gets the current enabled state of the output solenoids.
