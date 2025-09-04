@@ -24,7 +24,7 @@
 | 161 | Bowl open                                | Retry clean              | X         |
 | 162 | Sensor entering store mode               | Wait                     | -         |
 | 163 | Sensor leaving store mode                | -                        | -         |
-| 180 | Controller-sensor communication timeout  | Retry                    | -         |
+| 180 | Controller-host communication timeout    | Retry                    | -         |
 
 # System status table
 
@@ -61,7 +61,7 @@
 | 3    | 4-7 | Sensor state (See sensor state table)                        |
 
 # Sensor state table
-
+From system status table convert the last 4 bits of byte 4, to get the correct sensor state.
 | No | Description                  |
 |----|------------------------------|
 | 0  | Sensor in count mode         |
