@@ -157,11 +157,42 @@ is attached.
 **Received data:** ASCII
 
 ## Header 242 - Request serial number
-Return the device serial number in binary format.
+Return the SMART controller serial number in binary format.
 
 **Transmitted data:** None
 
-**Received data:** [Serial 0] [Serial 1] [Serial 2] …..
+**Received data:** [Serial 0] [Serial 1] [Serial 2] [Serial 3] [Serial 4]
+
+The serial number can be decoded like this:
+```pseudocode
+serial = data[0] 
+    + (data[1] << 8) 
+    + (data[2] << 16) 
+    + (data[3] << 24) 
+    + (data[4] << 32)
+```
+Where `serial` is an unsigned 64 bit integer.
+
+For the following data bytes [ 0x5A, 0x33, 0x82, 0x01, 0x00 ] the resulting serial number would be:
+
+```pseudocode
+serial = 0x9A
+    + (0xCF << 8) 
+    + (0x82 << 16) 
+    + (0x01 << 24) 
+    + (0x00 << 32)
+// serial == 25350042
+```
+Using the format: YYWWNNNN
+Where:
+- YY is the year 20YY
+- WW is the week number
+- NNNN is the running production number
+
+> [!NOTE]
+> This serial number represents the SMART controller PCB serial number, not the entire device.
+>
+> Byte 4 will for all practical cases be 0, and can be safely ignored if a 32 bit container variable is more desirable. Although this may be subject to change in the future.
 
 ## Header 241 - Request software version number
 Return the software version in the device. Return data format is major.minor.build for sensor, controller, and currency version (if applicable) e.g. “0.1.33/1.2.1/1.0.3EU”
