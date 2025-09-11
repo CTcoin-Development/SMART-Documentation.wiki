@@ -19,7 +19,7 @@
 | 26  | Reject sensor blocked                    | Observe                  | -         |
 | 33  | Supply voltage outside operating limits  | Observe                  | X         |
 | 35  | Motor exception                          | Retry start              | -         |
-| 40  | Cannot sort coin                         | Clear output trackers    | -         |
+| 40  | Cannot sort coin                         | Coin output path full! Use "header 62 - Clear coin path tracker" to set coin output path content to zero| -         |
 | 41  | Coin path hard limit reached             | Acknowledge and/or empty | -         |
 | 161 | Bowl open                                | Retry clean              | X         |
 | 162 | Sensor entering store mode               | Wait                     | -         |
