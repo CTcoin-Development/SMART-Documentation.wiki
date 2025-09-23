@@ -509,8 +509,9 @@ The status for each path is encoded in one byte. Possible states are:
 
 ## Header 60 - Acknowledge sorting status
 
-*Only relevant when using optional internal coin output tracking*
+*[Only relevant when using optional integrated output tracking](https://github.com/CTcoin-Development/SMART-Documentation/wiki/CTcoin-ccTalk-intended-usage#integrated-output-tracking)*
 
+If any output raises an Output Full error, the unit will stop operations, reject any coins currently on the rail, and refuse to resume operations. This command acknowledges the Output Full error, allowing the unit to resume operations.
 Clears output full error status.
 
 **Transmitted data:** none
