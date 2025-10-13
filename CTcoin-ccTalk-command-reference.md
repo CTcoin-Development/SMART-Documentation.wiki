@@ -65,7 +65,7 @@ The range of source addresses goes from 1 to 255 (which correspond to the CTcoin
 
 ### Header
 
-The header byte range goes from 0 to 255. The “0” header value is defined as a return message and should only ever be sent by the CTcoin Smart Concept as a reply to another message. The CTcoin Smart Concept will either respond with the “0” (Return) header, or the “Negative acknowledgement” (NACK) header in case of failure (See command list for further information).
+The header byte range goes from 0 to 255. The “0” header value is defined as a return message and should only ever be sent by the CTcoin Smart Concept as a reply to another message. The CTcoin Smart Concept will either respond with the “0” (Return) header, or the “Negative acknowledgement” (NAK) header in case of failure (See command list for further information).
 
 ### Data
 The range of values that each one of the data bytes can take is 0 to 255. Any data format e.g. binary, ASCII etc. may be used.
@@ -360,9 +360,9 @@ Transmitted state 0x00 = deactivate or 0x01 = activate
 
 Setting output number 0 to either false or true will deactivate all solenoids.
 
-**Received data:** ACK or NACK
+**Received data:** ACK or NAK
 
-NACK when:
+NAK when:
 - Transmitted data is less than 2 bytes
 - When the unit only has one output configured
 - If the unit is already changing solenoid state
@@ -472,7 +472,7 @@ negative).
 
 ***NOTE: This command is not supported for outputs that track weight***
 
-**Received data:** ACK or NACK [ Payload 0 is 0 if ACK, error code if NACK]
+**Received data:** ACK or NAK [ Payload 0 is 0 if ACK, error code if NAK]
 
 Error codes are:
 * 10 - Path number is < 0 or > 9, or selected output is weight limited (contents of weight limited outputs cannot be adjusted).
@@ -577,7 +577,7 @@ Request state of input lines.
 | 5   | I/O connector IN1 (pin 3)                        |
 | 6-7 | Reserved                                         |
 
-## Header 5 - Not acknowledged (NACK)
+## Header 5 - Not acknowledged (NAK)
 This header will be used only for response messages, when the command was not accepted for one reason or another.
 This can be caused by sending a command when the device was not expecting it (trying to save coin enabled state while transaction is running), or when attempting to access disabled features (commands on unsupported versions, or devices without the feature enabled).
 
@@ -595,4 +595,4 @@ Reset values
 * Reset value of 0 will reboot sensor
 * Reset value of 1 will reboot controller
 * Reset value of 2 will reboot both sensor and controller
-* Any other value will respond with NACK and do nothing
+* Any other value will respond with NAK and do nothing
