@@ -229,6 +229,11 @@ Bit 0 - coin 25 ... Bit 5 - coin 30
 
 1 = coin enabled (not inhibited)
 
+**Received data:** NAK
+NAK when:
+- If the unit is in counting state (MasterInhibit)
+- If the unit is in saving data to memory (store mode)
+
 ## Header 230 - Request inhibit status
 Request the coin inhibit mask. The Smart Concept supports up to 30 coins at this moment, hence the 4 inhibit mask bytes.
 
