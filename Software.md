@@ -2,7 +2,7 @@
 
 SmartSuite is CTcoin's application for configuration of CTcoin SMART units, and demonstrating operations.
 
-It is currently in a prerelease state as it's under active development. You can find the latest public release [here](https://github.com/CTcoin-Development/SMART-Documentation/releases).
+You can find the latest release in the partner section [on our website](https://www.ctcoin.com/partner/).
 
 Manual and usage guide are under development.
 
@@ -16,19 +16,20 @@ Silicon Labs CP210x driver can be found [here](https://www.silabs.com/developers
 Support for the Silicon Labs CP210x USB-Serial converter has been included in the Linux kernel since version 2.6.12.
 It may be necessary to add the user to the *tty* and *dialout* groups:
 
-`sudo usermod -a -G tty user_name`
-
-`sudo usermod -a -G dialout user_name`
+```bash
+sudo usermod -a -G tty <USER_NAME>
+sudo usermod -a -G dialout <USER_NAME>
+```
 
 ### OS Support
 
-SmartSuite is developed and primarily tested under Microsoft Windows 10/11 (64-bit). Prerelease versions will primarily target this platform.
+SmartSuite is developed and primarily tested under Microsoft Windows 10/11 (64-bit). Current versions will primarily target this platform.
 
 Windows 32-bit releases will eventually be available publicly.
 
 Linux x86(-64) releases will be available once functionality has been properly validated.
 
-**NOTE: There is a potential known issue in SmartSuite v0.10.x that causes communications issues with the CTcoin SMART units on systems with AMD Ryzen processors**
+**NOTE: There is a potential known issue in SmartSuite v0.10.x+ that causes communications issues with the CTcoin SMART units on systems with AMD Ryzen processors. This is likely caused by USB port management systems, but hasn't been resolved yet.**
 
 ### CTcoin SMART firmware support
 
