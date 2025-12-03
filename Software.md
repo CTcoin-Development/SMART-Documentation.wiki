@@ -2,14 +2,14 @@
 
 SmartSuite is CTcoin's application for configuration of CTcoin SMART units, and demonstrating operations.
 
-You can find the latest release in the partner section [on our website](https://www.ctcoin.com/partner/).
+You can find the latest release in the partner section <a href="https://www.ctcoin.com/partner/" target="_blank">on our website</a>.
 
 Manual and usage guide are under development.
 
 ### Prerequisites
 **Windows**
 
-Silicon Labs CP210x driver can be found [here](https://www.silabs.com/developers/usb-to-uart-bridge-vcp-drivers?tab=downloads), and must be installed for the device to work.
+Silicon Labs CP210x driver can be found <a href="https://www.silabs.com/developers/usb-to-uart-bridge-vcp-drivers?tab=downloads" target="_blank">here</a>, and must be installed for the device to work.
 
 **Linux**
 
