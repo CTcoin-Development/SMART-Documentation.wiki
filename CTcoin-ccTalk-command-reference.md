@@ -37,6 +37,8 @@ The message format is as follows:
 
 Every communication is a sequence of Transmit and Reply.
 
+***
+
 ### Destination address
 The range of destination addresses goes from 0 to 255 (of which corresponds to the CTcoin SmartConcept addresses as explained below).
 
@@ -50,9 +52,13 @@ The scope of commands supported for this is limited.
 
 3 to 255: Address of other types of devices.
 
+***
+
 ### Number of data bytes
 
 Each message can contain 0 to 255 data bytes. The value indicates the number of data bytes in the message, and not the total length of the message. A value of 0 indicates that there are no data bytes attached to the message. The minimum number of bytes in a message is 5 bytes when number of data bytes is 0 and mandatory message components are included.
+
+***
 
 ### Source address
 The range of source addresses goes from 1 to 255 (which correspond to the CTcoin Smart Concept addresses as explained below).
@@ -63,12 +69,45 @@ The range of source addresses goes from 1 to 255 (which correspond to the CTcoin
 
 3 to 255: Address of other types of devices.
 
+***
+
 ### Header
 
 The header byte range goes from 0 to 255. The “0” header value is defined as a return message and should only ever be sent by the CTcoin Smart Concept as a reply to another message. The CTcoin Smart Concept will either respond with the “0” (Return) header, or the “Negative acknowledgement” (NAK) header in case of failure (See command list for further information).
 
+***
+
 ### Data
 The range of values that each one of the data bytes can take is 0 to 255. Any data format e.g. binary, ASCII etc. may be used.
+
+> [!NOTE]
+> Unless otherwise specified, payloads containing representations of multi-byte values will split them in little-endian fashion.
+
+**Payload add/parse examples**
+
+*Adding a 32 bit value to payload*
+```csharp
+byte [] payload;
+uint value = 0x12345678;
+
+payload[0] = (byte)(value & 0xFF);         // 0x78
+payload[1] = (byte)((value >> 8) & 0xFF);  // 0x56
+payload[2] = (byte)((value >> 16) & 0xFF); // 0x34
+payload[3] = (byte)((value >> 24) & 0xFF); // 0x12
+```
+
+*Reading a 32 bit value from payload*
+```csharp
+byte [] payload = [ 0x78, 0x56, 0x34, 0x12];
+uint value = 0;
+
+value = payload[0]         // 0x00000078
+value += payload[1] << 8;  // 0x00005678
+value += payload[2] << 16; // 0x00345678
+value += payload[3] << 24; // 0x12345678
+```
+
+***
 
 ### Checksum
 The checksum byte is the value needed for the modulo of the sum of all message bytes by 256 to equal 0. For example:
@@ -306,15 +345,25 @@ Example: GB010A for £0.10 coin, KR500A for 500.00 Korean Won coin.
 ## Header 116 - Modify real time clock
 Sets real-time clock using the UNIX time_t value which stores the number of seconds since 1970-01-01 00:00:00, as a 4-byte unsigned integer.
 
-**Transmitted data:** [value 1] [value 2] [value 3] [value 4]
+**Transmitted data:** [value 1 (lsb)] [value 2] [value 3] [value 4 (msb)]
 
 **Received data:** ACK
+
+> [!NOTE]
+> The real time clock is not currently used internally by the SMART controller for core functionality.
+> Setting the time is therefore not mandatory.
+
 ## Header 115 - Request real time clock
 Reads real-time clock as a UNIX time_t value which stores the number of seconds since 1970-01-01 00:00:00, as a 4 byte unsigned integer.
 
 **Transmitted data:** None
 
-**Received data:** [value 1] [value 2] [value 3] [value 4]
+**Received data:** [value 1 (lsb)] [value 2] [value 3] [value 4 (msb)]
+
+> [!NOTE]
+> The real time clock is not currently used internally by the SMART controller for core functionality.
+> It may be useful if the host application does not have its own RTC.
+
 ## Header 98 - Execute clean cycle
 Start a cleaning cycle on the Smart Concept (not all devices support cleaning).
 
