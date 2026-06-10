@@ -1,5 +1,10 @@
 # Error and status table
 
+> [!NOTE]
+> Status code numbers are specified here in base 10, some systems may prefer to use base 16.
+>
+> The full 0-255 (0x00-0xFF) range is valid for status codes, although most are currently unused. Additional codes may be added in the future.
+
 | No  | Description                              | Recover                  | In status |
 |-----|------------------------------------------|--------------------------|-----------|
 | 0   | No error                                 | -                        | X         |
